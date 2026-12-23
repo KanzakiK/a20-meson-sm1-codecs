@@ -14,6 +14,11 @@
 #include <media/videobuf2-v4l2.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
+/* 6.12 compat: file_to_v4l2_fh added in 6.18 */
+#ifndef file_to_v4l2_fh
+#define file_to_v4l2_fh(filp) ((struct v4l2_fh *)(filp)->private_data)
+#endif
+
 #include <linux/soc/amlogic/meson-canvas.h>
 
 #include "vdec_platform.h"

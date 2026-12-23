@@ -15,6 +15,11 @@
 #include <media/v4l2-event.h>
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-mem2mem.h>
+/* 6.12 compat: file_to_v4l2_fh added in 6.18 */
+#ifndef file_to_v4l2_fh
+#define file_to_v4l2_fh(filp) ((struct v4l2_fh *)(filp)->private_data)
+#endif
+
 #include <media/videobuf2-dma-contig.h>
 
 #include "w4enc.h"
